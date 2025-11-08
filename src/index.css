@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🏋️ GYM MANAGEMENT DESIGN SYSTEM - Black & Yellow Theme */
+
+@layer base {
+  :root {
+    /* Core Colors - Black & Yellow Gym Theme */
+    --background: 0 0% 0%;              /* Pure black #000000 */
+    --foreground: 0 0% 100%;            /* Pure white text */
+
+    --card: 0 0% 10%;                   /* Dark gray cards #1a1a1a */
+    --card-foreground: 0 0% 100%;       
+
+    --popover: 0 0% 4%;                 /* Slightly lighter black */
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 45 100% 50%;             /* Electric Yellow #FFC700 */
+    --primary-foreground: 0 0% 0%;      /* Black text on yellow */
+
+    --secondary: 0 0% 10%;              /* Dark gray */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;                  /* Muted dark */
+    --muted-foreground: 0 0% 63%;       /* Gray text #a0a0a0 */
+
+    --accent: 45 100% 50%;              /* Yellow accent */
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;                 /* Dark borders */
+    --input: 0 0% 15%;
+    --ring: 45 100% 50%;                /* Yellow focus ring */
+
+    --radius: 0.5rem;
+
+    /* Gym-specific tokens */
+    --gym-yellow: 45 100% 50%;          /* #FFC700 */
+    --gym-yellow-glow: 45 100% 50%;     /* For shadows */
+    --gym-dark: 0 0% 4%;                /* #0a0a0a */
+    --gym-card: 0 0% 10%;               /* #1a1a1a */
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(0 0% 10%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(45 100% 50%) 0%, hsl(38 100% 50%) 100%);
+    --glow-yellow: 0 0 20px hsl(45 100% 50% / 0.5), 0 0 40px hsl(45 100% 50% / 0.3);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer utilities {
+  /* Glow effects */
+  .glow-yellow {
+    box-shadow: var(--glow-yellow);
+  }
+
+  .text-glow-yellow {
+    text-shadow: 0 0 10px hsl(var(--gym-yellow) / 0.8),
+                 0 0 20px hsl(var(--gym-yellow) / 0.5);
+  }
+
+  /* Hover scale animation */
+  .hover-scale {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(38 100% 50%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
